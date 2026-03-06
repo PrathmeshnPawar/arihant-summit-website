@@ -1,65 +1,61 @@
-import Image from "next/image";
+import { Suspense } from "react";
+import HeroSection from "../components/Hero";
+import StatsGrid from "../components/StatsSection";
+import AgendaTabs from "../components/AgendaTabs";
 
-export default function Home() {
+// Next.js 16: Type-safe async params
+type Props = {
+  searchParams: Promise<{ tab?: string }>;
+};
+
+export default async function Page({ searchParams }: Props) {
+  const { tab = "sme" } = await searchParams;
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="pt-20">
+      <HeroSection />
+      
+      <section className="relative z-20 -mt-16 container mx-auto px-6">
+        <StatsGrid />
+      </section>
+
+      {/* Featured Companies with Next.js 16 "use cache" logic inside */}
+      <section id="companies" className="py-24 overflow-hidden border-b border-gray-50">
+        <h3 className="text-center text-gray-400 font-bold uppercase tracking-[0.2em] mb-12 text-xs">
+          Featured Growth Engines
+        </h3>
+        <InfiniteLogoScroller />
+      </section>
+
+      <section id="agenda" className="py-24 bg-[#fcfdfe]">
+        <div className="container mx-auto px-6">
+          <div className="mb-12 text-center md:text-left">
+            <h2 className="text-4xl font-black text-[#003366]">Bharat Connect Agenda</h2>
+            <p className="text-gray-500 mt-2">6th March — 11th March 2026</p>
+          </div>
+          
+          <Suspense fallback={<div className="h-96 bg-gray-100 animate-pulse rounded-3xl" />}>
+            <AgendaTabs activeTab={tab} />
+          </Suspense>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+    </main>
+  );
+}
+
+// Next.js 16: Demonstrating "use cache" for static/high-performance data
+async function InfiniteLogoScroller() {
+ // "use cache"; // New V16 directive
+  
+  const logos = ["logo1.png", "logo2.png", "logo3.png", "logo4.png", "logo5.png"];
+
+  return (
+    <div className="flex gap-16 animate-infinite-scroll w-[200%]">
+      {[...logos, ...logos].map((logo, i) => (
+        <div key={i} className="w-40 h-16 shrink-0 grayscale opacity-40 hover:opacity-100 transition-opacity flex items-center justify-center">
+          <div className="bg-gray-200 w-full h-8 rounded animate-pulse" /> {/* Placeholder for PNG */}
         </div>
-      </main>
+      ))}
     </div>
   );
 }
