@@ -1,0 +1,312 @@
+/* Futura PT is loaded via <link> in layout.tsx */
+@import url("https://fonts.cdnfonts.com/css/futura-pt");
+
+:root {
+  --g:   #34b350;
+  --g1:  #5fd47a;
+  --g2:  #1e7a32;
+  --g3:  #0d4a1a;
+  --o:   #f69200;
+  --o1:  #ffb340;
+  --o2:  #c47200;
+  --dark:  #0c1b0f;
+  --dark2: #142518;
+  --dark3: #1d3524;
+  --white: #ffffff;
+  --off:   #f6faf7;
+  --cream: #eff7f1;
+  --text:  #111c14;
+  --text2: #3d5442;
+  --muted: #7a9e82;
+  --border:  #d6ebd9;
+  --border2: rgba(52, 179, 80, 0.15);
+  --font-display: 'Futura PT', sans-serif;
+  --font-body:    'Futura PT', sans-serif;
+  --r:      6px;
+  --shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--white);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar       { width: 4px; }
+::-webkit-scrollbar-track { background: var(--off); }
+::-webkit-scrollbar-thumb { background: var(--g); border-radius: 2px; }
+
+/* ─── KEYFRAMES ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes floatGlow {
+  0%, 100% { box-shadow: 0 0 24px rgba(52, 179, 80, 0.15); }
+  50%       { box-shadow: 0 0 48px rgba(52, 179, 80, 0.35); }
+}
+@keyframes navSlideDown {
+  from { opacity: 0; transform: translateY(-100%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scrollLeft {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes pulse {
+  0%   { opacity: 0.05; transform: scale(1); }
+  100% { opacity: 0.5;  transform: scale(1.8); }
+}
+
+/* ─── SCROLL-REVEAL UTILITY ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-left.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-right.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.agenda-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 3px solid;
+  border-radius: var(--r);
+  padding: 16px 18px;
+
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px 14px;
+  align-items: center;
+
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1),
+              box-shadow .25s ease;
+}
+
+.agenda-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 12px 32px rgba(0,0,0,.1);
+}
+
+.agenda-number {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+.agenda-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+.agenda-sector {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.agenda-right {
+  text-align: right;
+}
+
+.agenda-time {
+  font-size: 11px;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.agenda-register {
+  background: var(--o);
+  color: white;
+  padding: 5px 12px;
+  border-radius: var(--r);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: transform .2s;
+}
+
+.agenda-register:hover {
+  transform: translateY(-1px);
+}
+.agenda-full-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  background: var(--g);
+  color: #fff;
+
+  padding: 13px 28px;
+  border-radius: var(--r);
+
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  box-shadow: 0 4px 16px rgba(52,179,80,.25);
+
+  transition: transform .2s, box-shadow .2s;
+}
+
+.agenda-full-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(52,179,80,.35);
+}
+
+/* ─── REDUCED MOTION ─── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.nav-home {
+  color: rgba(255,255,255,.4);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.nav-home:hover {
+  color: var(--g1);
+}
+.btn-register {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  background: var(--o);
+  color: #fff;
+
+  padding: 12px 24px;
+  border-radius: var(--r);
+
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  box-shadow: 0 4px 16px rgba(246,146,0,.35);
+
+  transition: transform .2s;
+}
+
+.btn-register:hover {
+  transform: translateY(-2px);
+}
+.btn-schedule {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  border: 1px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.7);
+
+  padding: 12px 24px;
+  border-radius: var(--r);
+
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition: border-color .2s, color .2s;
+}
+
+.btn-schedule:hover {
+  border-color: rgba(255,255,255,.4);
+  color: #fff;
+}
+.btn-register-large {
+  display: inline-block;
+
+  background: var(--o);
+  color: #fff;
+
+  padding: 14px 36px;
+  border-radius: var(--r);
+
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  box-shadow: 0 4px 20px rgba(246,146,0,.4);
+
+  transition: transform .2s;
+}
+
+.btn-register-large:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes scrollLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}

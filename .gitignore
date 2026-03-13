@@ -1,0 +1,41 @@
+# --- Next.js & Node ---
+node_modules/
+.next/
+out/
+build/
+dist/
+.env*.local
+npm-debug.log*
+yarn-error.log*
+.turbo/
+
+# --- Java / Spring Boot ---
+target/
+build/
+.gradle/
+bin/
+*.class
+*.jar
+*.war
+*.ear
+*.lock
+
+# --- Database & Docker ---
+# Ignore local PostgreSQL data folders
+pgdata/
+db_data/
+docker-compose.override.yml
+.docker/
+
+# --- IDE & OS ---
+.vscode/
+.idea/
+*.iws
+*.iml
+*.ipr
+.DS_Store
+Thumbs.db
+
+# --- Project Specific ---
+# Rename script logs or temporary asset audits
+rename-audit.log
